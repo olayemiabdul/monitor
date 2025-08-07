@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "773876592396",
+    "project_id": "monitor-756f4",
+    "storage_bucket": "monitor-756f4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:773876592396:android:31a6a444d5fc2bf8e7a329",
+        "android_client_info": {
+          "package_name": "com.gasplant.monitor.monitor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "773876592396-p5ivpej4ib6hlutljqqpnm004r4meu1v.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAYovrZlOW7baiIFBRYITtDSvmwv3PoII"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "773876592396-p5ivpej4ib6hlutljqqpnm004r4meu1v.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "773876592396-qlmt83frc51arr6n25hbtutjlji16p7l.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.gasplant.monitor.monitor"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
