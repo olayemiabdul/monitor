@@ -20,6 +20,7 @@ dependencies:
 
   #firebase
   firebase_auth: ^6.0.0
+  msal_auth: ^3.2.7
   firebase_core: ^4.0.0
 
   firebase_crashlytics: ^5.0.0
@@ -74,7 +75,8 @@ flutter:
 
   assets:
     - assets/certs/
-    # - assets/icons/
+    - assets/images/
+    - assets/msal_config.json
     
   # assets:
   #   - images/a_dot_burr.jpeg

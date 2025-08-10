@@ -299,10 +299,10 @@ class MqttClientService {
     }
   }
 
-  void _handleSensorStatus(String sensorId, Map<String, dynamic> data) {
-    // Process sensor status updates
-    print('Sensor $sensorId status: $data');
-  }
+  // void _handleSensorStatus(String sensorId, Map<String, dynamic> data) {
+  //   // Process sensor status updates
+  //   print('Sensor $sensorId status: $data');
+  // }
 
   void _handleAlert(Map<String, dynamic> data) {
     // Process alert messages

@@ -9,6 +9,7 @@ import 'package:monitor/core/provider/provider.dart';
 import 'package:monitor/core/storage/offline_sync_service.dart';
 import 'package:monitor/core/storage/storage_model/offline_storage_model.dart';
 import 'package:monitor/features/auth/firebase_auth_provider.dart';
+import 'package:monitor/features/auth/unified_auth_provider.dart';
 import 'package:monitor/features/auth/user.dart';
 import 'package:monitor/features/monitoring/gas_monitor_service.dart';
 import 'package:monitor/reusable/widget/sensor_card.dart';
@@ -160,7 +161,7 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
 
   @override
   Widget build(BuildContext context) {
-    final authState = ref.watch(firebaseAuthNotifierProvider);
+    final authState = ref.watch(unifiedAuthNotifierProvider);
     final gasMonitorService = ref.watch(gasMonitorServiceProvider);
     final mqttConnectionState = ref.watch(mqttClientServiceProvider).connectionState;
     final offlineSyncService = ref.watch(offlineSyncServiceProvider);
@@ -332,7 +333,7 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
                     Text('Error: $error'),
                     const SizedBox(height: 16),
                     ElevatedButton(
-                      onPressed: () => ref.refresh(firebaseAuthNotifierProvider),
+                      onPressed: () => ref.refresh(unifiedAuthNotifierProvider),
                       child: const Text('Retry'),
                     ),
                   ],

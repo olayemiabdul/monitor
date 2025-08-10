@@ -7,9 +7,8 @@ import 'package:monitor/config/mqtt/mqtt_client_service.dart';
 import 'package:monitor/core/error/failure.dart';
 import 'package:monitor/core/network/network_model/sensor_model.dart';
 import 'package:monitor/core/provider/provider.dart';
-
 import 'package:monitor/core/security/permission_widget.dart';
-import 'package:monitor/features/auth/firebase_auth_provider.dart';
+import 'package:monitor/features/auth/unified_auth_provider.dart';
 import 'package:monitor/features/auth/user.dart';
 import 'package:monitor/features/dashboard/sensor_dashboard.dart';
 import 'package:monitor/features/monitoring/gas_monitor_service.dart';
@@ -200,7 +199,8 @@ Future<void> _initializeServices() async {
   @override
   Widget build(BuildContext context) {
     // Use ref directly inside the build method of ConsumerState
-    final authState = ref.watch(firebaseAuthNotifierProvider);
+    // Watch the firebaseauth state and msal auth state
+    final authState = ref.watch(unifiedAuthNotifierProvider);
     final sensorData = ref.watch(sensorDataProvider);
     final activeAlerts = ref.watch(activeAlertsProvider);
     final gasMonitorService = ref.watch(gasMonitorServiceProvider);
@@ -225,7 +225,7 @@ Future<void> _initializeServices() async {
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () =>
-                ref.read(firebaseAuthNotifierProvider.notifier).logout(),
+                ref.read(unifiedAuthNotifierProvider.notifier).logout(),
           ),
           IconButton(
             icon: const Icon(Icons.refresh),

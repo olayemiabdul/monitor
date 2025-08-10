@@ -139,7 +139,7 @@ class FirebaseAuthNotifier extends _$FirebaseAuthNotifier {
         state = AsyncValue.data(user);
       } else {
         // User document doesn't exist, create it with default values
-        await _createUserProfile(firebaseUser, firebaseUser.displayName ?? '', app_user.UserRole.viewer);
+        await _createUserProfile(firebaseUser, firebaseUser.displayName ?? '', app_user.UserRole.admin);
         await _loadUserProfile(firebaseUser);
       }
     } catch (e) {

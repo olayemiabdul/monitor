@@ -8,7 +8,7 @@ import 'package:monitor/core/storage/storage_model/offline_storage_model.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 
-import '../network/api_client.dart';
+import '../network/api_client.dart' hide restApiServiceProvider;
 
 part 'offline_sync_service.g.dart';
 

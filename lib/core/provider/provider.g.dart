@@ -182,5 +182,24 @@ final authLocalDataSourceProvider =
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AuthLocalDataSourceRef = AutoDisposeProviderRef<AuthLocalDataSource>;
+String _$restApiServiceHash() => r'153bf19713c602f712c6106b4e5b6ecc0d241311';
+
+/// rest api service provider
+///
+/// Copied from [restApiService].
+@ProviderFor(restApiService)
+final restApiServiceProvider = AutoDisposeProvider<RestApiService>.internal(
+  restApiService,
+  name: r'restApiServiceProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$restApiServiceHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef RestApiServiceRef = AutoDisposeProviderRef<RestApiService>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

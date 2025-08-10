@@ -1,9 +1,9 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:monitor/features/alerts/alerts_page.dart';
-import 'package:monitor/features/auth/firebase_auth_provider.dart';
 import 'package:monitor/features/auth/login_page.dart';
 import 'package:monitor/features/auth/register_page.dart';
+import 'package:monitor/features/auth/unified_auth_provider.dart';
 import 'package:monitor/features/dashboard/dashboard_page.dart';
 import 'package:monitor/features/monitoring/monitoring_page.dart';
 import 'package:monitor/features/settings/setting_page.dart'; // Match actual file name
@@ -13,8 +13,8 @@ part 'app_router.g.dart';
 
 @riverpod
 GoRouter appRouter(Ref ref) {
-  // Watch your actual Firebase Auth state provider
-  final authState = ref.watch(firebaseAuthNotifierProvider);
+  // Watch your actual Firebase and  microsoft Auth state provider
+ final authState = ref.watch(unifiedAuthNotifierProvider);
 
   return GoRouter(
     initialLocation: '/login', // Initial location

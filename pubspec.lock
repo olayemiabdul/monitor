@@ -784,6 +784,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "10.10.0"
+  msal_auth:
+    dependency: "direct main"
+    description:
+      name: msal_auth
+      sha256: f12f180bdb07e84d96776ac8a15e92e2bbda5583e7512b279c923ebc27b8125e
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.2.7"
   network_info_plus:
     dependency: "direct main"
     description:

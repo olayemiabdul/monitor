@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:monitor/features/auth/firebase_auth_provider.dart';
+import 'package:monitor/features/auth/unified_auth_provider.dart';
 import 'package:monitor/features/auth/user.dart';
 
 import 'permission_manager.dart';
@@ -20,7 +21,7 @@ class PermissionWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authState = ref.watch(firebaseAuthNotifierProvider);
+    final authState = ref.watch(unifiedAuthNotifierProvider);
     final permissionManager = ref.watch(permissionManagerProvider);
 
     return authState.when(
