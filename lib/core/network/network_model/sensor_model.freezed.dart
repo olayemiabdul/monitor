@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SensorReading {
 
- String get sensorId; String get sensorType; double get gasLevel; String get unit; DateTime get timestamp; SensorStatus get status; double? get latitude; double? get longitude; Map<String, dynamic>? get metadata; bool get isCalibrated; double? get calibrationOffset; String? get location; double? get temperature; double? get humidity; double? get pressure;
+ String get sensorId; SensorType get type;// <-- CHANGE: Use the enum
+ double get gasLevel; String get unit; DateTime get timestamp; SensorStatus get status; double? get latitude; double? get longitude; Map<String, dynamic>? get metadata; bool get isCalibrated; double? get calibrationOffset; String? get location; double? get temperature; double? get humidity; double? get pressure;
 /// Create a copy of SensorReading
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +29,16 @@ $SensorReadingCopyWith<SensorReading> get copyWith => _$SensorReadingCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SensorReading&&(identical(other.sensorId, sensorId) || other.sensorId == sensorId)&&(identical(other.sensorType, sensorType) || other.sensorType == sensorType)&&(identical(other.gasLevel, gasLevel) || other.gasLevel == gasLevel)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.status, status) || other.status == status)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&const DeepCollectionEquality().equals(other.metadata, metadata)&&(identical(other.isCalibrated, isCalibrated) || other.isCalibrated == isCalibrated)&&(identical(other.calibrationOffset, calibrationOffset) || other.calibrationOffset == calibrationOffset)&&(identical(other.location, location) || other.location == location)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.humidity, humidity) || other.humidity == humidity)&&(identical(other.pressure, pressure) || other.pressure == pressure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SensorReading&&(identical(other.sensorId, sensorId) || other.sensorId == sensorId)&&(identical(other.type, type) || other.type == type)&&(identical(other.gasLevel, gasLevel) || other.gasLevel == gasLevel)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.status, status) || other.status == status)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&const DeepCollectionEquality().equals(other.metadata, metadata)&&(identical(other.isCalibrated, isCalibrated) || other.isCalibrated == isCalibrated)&&(identical(other.calibrationOffset, calibrationOffset) || other.calibrationOffset == calibrationOffset)&&(identical(other.location, location) || other.location == location)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.humidity, humidity) || other.humidity == humidity)&&(identical(other.pressure, pressure) || other.pressure == pressure));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,sensorId,sensorType,gasLevel,unit,timestamp,status,latitude,longitude,const DeepCollectionEquality().hash(metadata),isCalibrated,calibrationOffset,location,temperature,humidity,pressure);
+int get hashCode => Object.hash(runtimeType,sensorId,type,gasLevel,unit,timestamp,status,latitude,longitude,const DeepCollectionEquality().hash(metadata),isCalibrated,calibrationOffset,location,temperature,humidity,pressure);
 
 @override
 String toString() {
-  return 'SensorReading(sensorId: $sensorId, sensorType: $sensorType, gasLevel: $gasLevel, unit: $unit, timestamp: $timestamp, status: $status, latitude: $latitude, longitude: $longitude, metadata: $metadata, isCalibrated: $isCalibrated, calibrationOffset: $calibrationOffset, location: $location, temperature: $temperature, humidity: $humidity, pressure: $pressure)';
+  return 'SensorReading(sensorId: $sensorId, type: $type, gasLevel: $gasLevel, unit: $unit, timestamp: $timestamp, status: $status, latitude: $latitude, longitude: $longitude, metadata: $metadata, isCalibrated: $isCalibrated, calibrationOffset: $calibrationOffset, location: $location, temperature: $temperature, humidity: $humidity, pressure: $pressure)';
 }
 
 
@@ -48,7 +49,7 @@ abstract mixin class $SensorReadingCopyWith<$Res>  {
   factory $SensorReadingCopyWith(SensorReading value, $Res Function(SensorReading) _then) = _$SensorReadingCopyWithImpl;
 @useResult
 $Res call({
- String sensorId, String sensorType, double gasLevel, String unit, DateTime timestamp, SensorStatus status, double? latitude, double? longitude, Map<String, dynamic>? metadata, bool isCalibrated, double? calibrationOffset, String? location, double? temperature, double? humidity, double? pressure
+ String sensorId, SensorType type, double gasLevel, String unit, DateTime timestamp, SensorStatus status, double? latitude, double? longitude, Map<String, dynamic>? metadata, bool isCalibrated, double? calibrationOffset, String? location, double? temperature, double? humidity, double? pressure
 });
 
 
@@ -65,11 +66,11 @@ class _$SensorReadingCopyWithImpl<$Res>
 
 /// Create a copy of SensorReading
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? sensorId = null,Object? sensorType = null,Object? gasLevel = null,Object? unit = null,Object? timestamp = null,Object? status = null,Object? latitude = freezed,Object? longitude = freezed,Object? metadata = freezed,Object? isCalibrated = null,Object? calibrationOffset = freezed,Object? location = freezed,Object? temperature = freezed,Object? humidity = freezed,Object? pressure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? sensorId = null,Object? type = null,Object? gasLevel = null,Object? unit = null,Object? timestamp = null,Object? status = null,Object? latitude = freezed,Object? longitude = freezed,Object? metadata = freezed,Object? isCalibrated = null,Object? calibrationOffset = freezed,Object? location = freezed,Object? temperature = freezed,Object? humidity = freezed,Object? pressure = freezed,}) {
   return _then(_self.copyWith(
 sensorId: null == sensorId ? _self.sensorId : sensorId // ignore: cast_nullable_to_non_nullable
-as String,sensorType: null == sensorType ? _self.sensorType : sensorType // ignore: cast_nullable_to_non_nullable
-as String,gasLevel: null == gasLevel ? _self.gasLevel : gasLevel // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as SensorType,gasLevel: null == gasLevel ? _self.gasLevel : gasLevel // ignore: cast_nullable_to_non_nullable
 as double,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
 as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -167,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String sensorId,  String sensorType,  double gasLevel,  String unit,  DateTime timestamp,  SensorStatus status,  double? latitude,  double? longitude,  Map<String, dynamic>? metadata,  bool isCalibrated,  double? calibrationOffset,  String? location,  double? temperature,  double? humidity,  double? pressure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String sensorId,  SensorType type,  double gasLevel,  String unit,  DateTime timestamp,  SensorStatus status,  double? latitude,  double? longitude,  Map<String, dynamic>? metadata,  bool isCalibrated,  double? calibrationOffset,  String? location,  double? temperature,  double? humidity,  double? pressure)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SensorReading() when $default != null:
-return $default(_that.sensorId,_that.sensorType,_that.gasLevel,_that.unit,_that.timestamp,_that.status,_that.latitude,_that.longitude,_that.metadata,_that.isCalibrated,_that.calibrationOffset,_that.location,_that.temperature,_that.humidity,_that.pressure);case _:
+return $default(_that.sensorId,_that.type,_that.gasLevel,_that.unit,_that.timestamp,_that.status,_that.latitude,_that.longitude,_that.metadata,_that.isCalibrated,_that.calibrationOffset,_that.location,_that.temperature,_that.humidity,_that.pressure);case _:
   return orElse();
 
 }
@@ -188,10 +189,10 @@ return $default(_that.sensorId,_that.sensorType,_that.gasLevel,_that.unit,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String sensorId,  String sensorType,  double gasLevel,  String unit,  DateTime timestamp,  SensorStatus status,  double? latitude,  double? longitude,  Map<String, dynamic>? metadata,  bool isCalibrated,  double? calibrationOffset,  String? location,  double? temperature,  double? humidity,  double? pressure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String sensorId,  SensorType type,  double gasLevel,  String unit,  DateTime timestamp,  SensorStatus status,  double? latitude,  double? longitude,  Map<String, dynamic>? metadata,  bool isCalibrated,  double? calibrationOffset,  String? location,  double? temperature,  double? humidity,  double? pressure)  $default,) {final _that = this;
 switch (_that) {
 case _SensorReading():
-return $default(_that.sensorId,_that.sensorType,_that.gasLevel,_that.unit,_that.timestamp,_that.status,_that.latitude,_that.longitude,_that.metadata,_that.isCalibrated,_that.calibrationOffset,_that.location,_that.temperature,_that.humidity,_that.pressure);case _:
+return $default(_that.sensorId,_that.type,_that.gasLevel,_that.unit,_that.timestamp,_that.status,_that.latitude,_that.longitude,_that.metadata,_that.isCalibrated,_that.calibrationOffset,_that.location,_that.temperature,_that.humidity,_that.pressure);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +209,10 @@ return $default(_that.sensorId,_that.sensorType,_that.gasLevel,_that.unit,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String sensorId,  String sensorType,  double gasLevel,  String unit,  DateTime timestamp,  SensorStatus status,  double? latitude,  double? longitude,  Map<String, dynamic>? metadata,  bool isCalibrated,  double? calibrationOffset,  String? location,  double? temperature,  double? humidity,  double? pressure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String sensorId,  SensorType type,  double gasLevel,  String unit,  DateTime timestamp,  SensorStatus status,  double? latitude,  double? longitude,  Map<String, dynamic>? metadata,  bool isCalibrated,  double? calibrationOffset,  String? location,  double? temperature,  double? humidity,  double? pressure)?  $default,) {final _that = this;
 switch (_that) {
 case _SensorReading() when $default != null:
-return $default(_that.sensorId,_that.sensorType,_that.gasLevel,_that.unit,_that.timestamp,_that.status,_that.latitude,_that.longitude,_that.metadata,_that.isCalibrated,_that.calibrationOffset,_that.location,_that.temperature,_that.humidity,_that.pressure);case _:
+return $default(_that.sensorId,_that.type,_that.gasLevel,_that.unit,_that.timestamp,_that.status,_that.latitude,_that.longitude,_that.metadata,_that.isCalibrated,_that.calibrationOffset,_that.location,_that.temperature,_that.humidity,_that.pressure);case _:
   return null;
 
 }
@@ -223,11 +224,12 @@ return $default(_that.sensorId,_that.sensorType,_that.gasLevel,_that.unit,_that.
 @JsonSerializable()
 
 class _SensorReading implements SensorReading {
-  const _SensorReading({required this.sensorId, required this.sensorType, required this.gasLevel, required this.unit, required this.timestamp, required this.status, required this.latitude, required this.longitude, final  Map<String, dynamic>? metadata, this.isCalibrated = false, this.calibrationOffset, this.location, this.temperature, this.humidity, this.pressure}): _metadata = metadata;
+  const _SensorReading({required this.sensorId, required this.type, required this.gasLevel, required this.unit, required this.timestamp, required this.status, required this.latitude, required this.longitude, final  Map<String, dynamic>? metadata, this.isCalibrated = false, this.calibrationOffset, this.location, this.temperature, this.humidity, this.pressure}): _metadata = metadata;
   factory _SensorReading.fromJson(Map<String, dynamic> json) => _$SensorReadingFromJson(json);
 
 @override final  String sensorId;
-@override final  String sensorType;
+@override final  SensorType type;
+// <-- CHANGE: Use the enum
 @override final  double gasLevel;
 @override final  String unit;
 @override final  DateTime timestamp;
@@ -263,16 +265,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SensorReading&&(identical(other.sensorId, sensorId) || other.sensorId == sensorId)&&(identical(other.sensorType, sensorType) || other.sensorType == sensorType)&&(identical(other.gasLevel, gasLevel) || other.gasLevel == gasLevel)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.status, status) || other.status == status)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&const DeepCollectionEquality().equals(other._metadata, _metadata)&&(identical(other.isCalibrated, isCalibrated) || other.isCalibrated == isCalibrated)&&(identical(other.calibrationOffset, calibrationOffset) || other.calibrationOffset == calibrationOffset)&&(identical(other.location, location) || other.location == location)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.humidity, humidity) || other.humidity == humidity)&&(identical(other.pressure, pressure) || other.pressure == pressure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SensorReading&&(identical(other.sensorId, sensorId) || other.sensorId == sensorId)&&(identical(other.type, type) || other.type == type)&&(identical(other.gasLevel, gasLevel) || other.gasLevel == gasLevel)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.status, status) || other.status == status)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&const DeepCollectionEquality().equals(other._metadata, _metadata)&&(identical(other.isCalibrated, isCalibrated) || other.isCalibrated == isCalibrated)&&(identical(other.calibrationOffset, calibrationOffset) || other.calibrationOffset == calibrationOffset)&&(identical(other.location, location) || other.location == location)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.humidity, humidity) || other.humidity == humidity)&&(identical(other.pressure, pressure) || other.pressure == pressure));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,sensorId,sensorType,gasLevel,unit,timestamp,status,latitude,longitude,const DeepCollectionEquality().hash(_metadata),isCalibrated,calibrationOffset,location,temperature,humidity,pressure);
+int get hashCode => Object.hash(runtimeType,sensorId,type,gasLevel,unit,timestamp,status,latitude,longitude,const DeepCollectionEquality().hash(_metadata),isCalibrated,calibrationOffset,location,temperature,humidity,pressure);
 
 @override
 String toString() {
-  return 'SensorReading(sensorId: $sensorId, sensorType: $sensorType, gasLevel: $gasLevel, unit: $unit, timestamp: $timestamp, status: $status, latitude: $latitude, longitude: $longitude, metadata: $metadata, isCalibrated: $isCalibrated, calibrationOffset: $calibrationOffset, location: $location, temperature: $temperature, humidity: $humidity, pressure: $pressure)';
+  return 'SensorReading(sensorId: $sensorId, type: $type, gasLevel: $gasLevel, unit: $unit, timestamp: $timestamp, status: $status, latitude: $latitude, longitude: $longitude, metadata: $metadata, isCalibrated: $isCalibrated, calibrationOffset: $calibrationOffset, location: $location, temperature: $temperature, humidity: $humidity, pressure: $pressure)';
 }
 
 
@@ -283,7 +285,7 @@ abstract mixin class _$SensorReadingCopyWith<$Res> implements $SensorReadingCopy
   factory _$SensorReadingCopyWith(_SensorReading value, $Res Function(_SensorReading) _then) = __$SensorReadingCopyWithImpl;
 @override @useResult
 $Res call({
- String sensorId, String sensorType, double gasLevel, String unit, DateTime timestamp, SensorStatus status, double? latitude, double? longitude, Map<String, dynamic>? metadata, bool isCalibrated, double? calibrationOffset, String? location, double? temperature, double? humidity, double? pressure
+ String sensorId, SensorType type, double gasLevel, String unit, DateTime timestamp, SensorStatus status, double? latitude, double? longitude, Map<String, dynamic>? metadata, bool isCalibrated, double? calibrationOffset, String? location, double? temperature, double? humidity, double? pressure
 });
 
 
@@ -300,11 +302,11 @@ class __$SensorReadingCopyWithImpl<$Res>
 
 /// Create a copy of SensorReading
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? sensorId = null,Object? sensorType = null,Object? gasLevel = null,Object? unit = null,Object? timestamp = null,Object? status = null,Object? latitude = freezed,Object? longitude = freezed,Object? metadata = freezed,Object? isCalibrated = null,Object? calibrationOffset = freezed,Object? location = freezed,Object? temperature = freezed,Object? humidity = freezed,Object? pressure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? sensorId = null,Object? type = null,Object? gasLevel = null,Object? unit = null,Object? timestamp = null,Object? status = null,Object? latitude = freezed,Object? longitude = freezed,Object? metadata = freezed,Object? isCalibrated = null,Object? calibrationOffset = freezed,Object? location = freezed,Object? temperature = freezed,Object? humidity = freezed,Object? pressure = freezed,}) {
   return _then(_SensorReading(
 sensorId: null == sensorId ? _self.sensorId : sensorId // ignore: cast_nullable_to_non_nullable
-as String,sensorType: null == sensorType ? _self.sensorType : sensorType // ignore: cast_nullable_to_non_nullable
-as String,gasLevel: null == gasLevel ? _self.gasLevel : gasLevel // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as SensorType,gasLevel: null == gasLevel ? _self.gasLevel : gasLevel // ignore: cast_nullable_to_non_nullable
 as double,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
 as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable

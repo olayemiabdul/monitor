@@ -7,7 +7,7 @@ part of 'offline_sync_service.dart';
 // **************************************************************************
 
 String _$offlineSyncServiceHash() =>
-    r'086e693f412cabc0411ac890e7078f90cc21612c';
+    r'eace37889452543b40516cdd469b776acde95d89';
 
 /// See also [offlineSyncService].
 @ProviderFor(offlineSyncService)

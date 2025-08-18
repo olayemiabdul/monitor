@@ -57,7 +57,7 @@ class AlertSystemService {
   }
 
   Future<void> _checkThresholds(SensorReading reading, SensorConfiguration config) async {
-    final thresholds = config.thresholds[reading.sensorType];
+    final thresholds = config.thresholds[reading.type];
     if (thresholds == null || !thresholds.enabled) return;
 
     AlertPriority? alertPriority;
@@ -85,7 +85,7 @@ class AlertSystemService {
         thresholdValue: _getRelevantThreshold(reading.gasLevel, thresholds),
         unit: reading.unit,
         metadata: {
-          'sensor_type': reading.sensorType,
+          'sensor_type': reading.type.name,
           'location': config.location,
           'threshold_type': alertPriority == AlertPriority.critical ? 'critical' : 'warning',
         },
@@ -181,7 +181,7 @@ class AlertSystemService {
 
   String _buildThresholdMessage(SensorReading reading, ThresholdConfig thresholds, String level) {
     final direction = reading.gasLevel > thresholds.warningMax ? 'above' : 'below';
-    return '$level: ${reading.sensorType} value ${reading.gasLevel} ${reading.unit} is $direction safe limits';
+    return '$level: ${reading.type.name} value ${reading.gasLevel} ${reading.unit} is $direction safe limits';
   }
 
   double _getRelevantThreshold(double value, ThresholdConfig thresholds) {

@@ -9,7 +9,7 @@ part of 'sensor_model.dart';
 _SensorReading _$SensorReadingFromJson(Map<String, dynamic> json) =>
     _SensorReading(
       sensorId: json['sensorId'] as String,
-      sensorType: json['sensorType'] as String,
+      type: $enumDecode(_$SensorTypeEnumMap, json['type']),
       gasLevel: (json['gasLevel'] as num).toDouble(),
       unit: json['unit'] as String,
       timestamp: DateTime.parse(json['timestamp'] as String),
@@ -28,7 +28,7 @@ _SensorReading _$SensorReadingFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$SensorReadingToJson(_SensorReading instance) =>
     <String, dynamic>{
       'sensorId': instance.sensorId,
-      'sensorType': instance.sensorType,
+      'type': _$SensorTypeEnumMap[instance.type]!,
       'gasLevel': instance.gasLevel,
       'unit': instance.unit,
       'timestamp': instance.timestamp.toIso8601String(),
@@ -43,6 +43,17 @@ Map<String, dynamic> _$SensorReadingToJson(_SensorReading instance) =>
       'humidity': instance.humidity,
       'pressure': instance.pressure,
     };
+
+const _$SensorTypeEnumMap = {
+  SensorType.gasDetector: 'gas_detector',
+  SensorType.pressureSensor: 'pressure_sensor',
+  SensorType.temperatureSensor: 'temperature_sensor',
+  SensorType.flowMeter: 'flow_meter',
+  SensorType.valvePosition: 'valve_position',
+  SensorType.levelSensor: 'level_sensor',
+  SensorType.vibrationSensor: 'vibration_sensor',
+  SensorType.fireDetector: 'fire_detector',
+};
 
 const _$SensorStatusEnumMap = {
   SensorStatus.online: 'online',
@@ -93,17 +104,6 @@ Map<String, dynamic> _$SensorConfigurationToJson(
   'settings': instance.settings,
   'reportingInterval': instance.reportingInterval,
   'alertEnabled': instance.alertEnabled,
-};
-
-const _$SensorTypeEnumMap = {
-  SensorType.gasDetector: 'gas_detector',
-  SensorType.pressureSensor: 'pressure_sensor',
-  SensorType.temperatureSensor: 'temperature_sensor',
-  SensorType.flowMeter: 'flow_meter',
-  SensorType.valvePosition: 'valve_position',
-  SensorType.levelSensor: 'level_sensor',
-  SensorType.vibrationSensor: 'vibration_sensor',
-  SensorType.fireDetector: 'fire_detector',
 };
 
 _ThresholdConfig _$ThresholdConfigFromJson(Map<String, dynamic> json) =>

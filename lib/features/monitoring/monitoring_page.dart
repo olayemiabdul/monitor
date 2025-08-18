@@ -27,12 +27,18 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
   StreamSubscription<int>? _pendingCountSubscription;
   StreamSubscription<SyncStatus>? _syncStatusSubscription;
   Timer? _statusUpdateTimer;
+  Timer? _debugTimer;
   
   int _onlineSensors = 0;
   int _warningSensors = 0;
   int _offlineSensors = 0;
   int _pendingSyncCount = 0;
   SyncStatus _syncStatus = SyncStatus.pending;
+  
+  // Debug information
+  bool _showDebugInfo = false;
+  Map<String, dynamic> _syncStats = {};
+  String _lastSyncError = '';
 
   @override
   void initState() {
@@ -41,6 +47,7 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
       _initializeSensorStream();
       _startStatusUpdates();
       _initializeOfflineSync();
+      _startDebugTimer();
     });
   }
 
@@ -69,8 +76,11 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
   void _initializeOfflineSync() {
     final offlineSyncService = ref.read(offlineSyncServiceProvider);
     
+    print('🔄 Initializing offline sync in monitoring page...');
+    
     // Listen to pending count changes
     _pendingCountSubscription = offlineSyncService.pendingCountStream.listen((count) {
+      print('📊 Pending count updated: $count');
       if (mounted) {
         setState(() {
           _pendingSyncCount = count;
@@ -80,6 +90,7 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
     
     // Listen to sync status changes
     _syncStatusSubscription = offlineSyncService.syncStatusStream.listen((status) {
+      print('🔄 Sync status changed to: $status');
       if (mounted) {
         setState(() {
           _syncStatus = status;
@@ -96,15 +107,49 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
           );
         } else if (status == SyncStatus.failed) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('❌ Failed to sync offline data'),
+            SnackBar(
+              content: Text('❌ Failed to sync offline data: $_lastSyncError'),
               backgroundColor: Colors.red,
-              duration: Duration(seconds: 3),
+              duration: const Duration(seconds: 5),
+              action: SnackBarAction(
+                label: 'Retry',
+                textColor: Colors.white,
+                onPressed: () => _forceSyncOfflineData(),
+              ),
             ),
           );
         }
       }
     });
+
+    // Force initial update of pending count
+    _updateSyncStats();
+  }
+
+  void _startDebugTimer() {
+    _debugTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
+      if (mounted) {
+        _updateSyncStats();
+      }
+    });
+  }
+
+  void _updateSyncStats() async {
+    try {
+      final offlineSyncService = ref.read(offlineSyncServiceProvider);
+      final stats = await offlineSyncService.getSyncStatistics();
+      
+      if (mounted) {
+        setState(() {
+          _syncStats = stats;
+        });
+      }
+      
+      print('🔍 Sync Stats: $stats');
+    } catch (e) {
+      print('❌ Error getting sync stats: $e');
+      _lastSyncError = e.toString();
+    }
   }
 
   void _updateLatestReadings(List<SensorReading> readings) {
@@ -156,6 +201,7 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
     _pendingCountSubscription?.cancel();
     _syncStatusSubscription?.cancel();
     _statusUpdateTimer?.cancel();
+    _debugTimer?.cancel();
     super.dispose();
   }
 
@@ -175,6 +221,16 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
         backgroundColor: Colors.blue.shade700,
         foregroundColor: Colors.white,
         actions: [
+          // Debug info toggle
+          IconButton(
+            icon: Icon(_showDebugInfo ? Icons.bug_report : Icons.bug_report_outlined),
+            onPressed: () {
+              setState(() {
+                _showDebugInfo = !_showDebugInfo;
+              });
+            },
+            tooltip: 'Toggle Debug Info',
+          ),
           // Offline sync indicator
           if (_pendingSyncCount > 0)
             Container(
@@ -240,36 +296,99 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
                   : () => _forceSyncOfflineData(),
               tooltip: 'Sync offline data',
             ),
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            onPressed: () {
-              // Refresh sensor data
-              _initializeSensorStream();
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Sensor data refreshed'),
-                  duration: Duration(seconds: 2),
-                ),
-              );
+          PopupMenuButton<String>(
+            onSelected: (value) {
+              switch (value) {
+                case 'refresh':
+                  _initializeSensorStream();
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Sensor data refreshed'),
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+                  break;
+                case 'test_data':
+                  gasMonitorService.publishTestData();
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Test data published'),
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+                  break;
+                case 'debug_sync':
+                  _showSyncDebugDialog();
+                  break;
+                case 'clear_offline':
+                  _clearOfflineData();
+                  break;
+              }
             },
-          ),
-          IconButton(
-            icon: const Icon(Icons.science),
-            onPressed: () {
-              // Trigger test data
-              gasMonitorService.publishTestData();
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Test data published'),
-                  duration: Duration(seconds: 2),
+            itemBuilder: (BuildContext context) => [
+              const PopupMenuItem(
+                value: 'refresh',
+                child: ListTile(
+                  leading: Icon(Icons.refresh),
+                  title: Text('Refresh Data'),
                 ),
-              );
-            },
+              ),
+              const PopupMenuItem(
+                value: 'test_data',
+                child: ListTile(
+                  leading: Icon(Icons.science),
+                  title: Text('Publish Test Data'),
+                ),
+              ),
+              const PopupMenuItem(
+                value: 'debug_sync',
+                child: ListTile(
+                  leading: Icon(Icons.bug_report),
+                  title: Text('Debug Sync'),
+                ),
+              ),
+              const PopupMenuItem(
+                value: 'clear_offline',
+                child: ListTile(
+                  leading: Icon(Icons.clear_all),
+                  title: Text('Clear Offline Data'),
+                ),
+              ),
+            ],
           ),
         ],
       ),
       body: Column(
         children: [
+          // Debug information panel
+          if (_showDebugInfo)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              color: Colors.grey.shade100,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'DEBUG INFO',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.grey.shade700,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text('Network: ${_syncStats['has_network'] ?? false ? "✅" : "❌"}'),
+                  Text('Initialized: ${_syncStats['is_initialized'] ?? false ? "✅" : "❌"}'),
+                  Text('Syncing: ${_syncStats['is_syncing'] ?? false ? "🔄" : "⏸️"}'),
+                  Text('Pending Configs: ${_syncStats['pending_configurations'] ?? 0}'),
+                  Text('Pending Data: ${_syncStats['pending_data_items'] ?? 0}'),
+                  Text('Last Sync: ${_syncStats['last_sync'] ?? 'Never'}'),
+                  if (_lastSyncError.isNotEmpty)
+                    Text('Last Error: $_lastSyncError', style: const TextStyle(color: Colors.red)),
+                ],
+              ),
+            ),
+          
           // Connection and monitoring status bar
           Container(
             width: double.infinity,
@@ -391,6 +510,8 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
   Future<void> _forceSyncOfflineData() async {
     final offlineSyncService = ref.read(offlineSyncServiceProvider);
     
+    print('🔧 Manual sync triggered from UI');
+    
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('🔄 Syncing offline data...'),
@@ -398,16 +519,148 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
       ),
     );
 
-    final success = await offlineSyncService.forceSyncAttempt();
+    try {
+      final success = await offlineSyncService.forceSyncAttempt();
+      
+      print('🔧 Manual sync result: $success');
+      
+      if (!success && !offlineSyncService.hasNetworkConnection) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('📶 No network connection available'),
+            backgroundColor: Colors.orange,
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+    } catch (e) {
+      print('❌ Manual sync error: $e');
+      setState(() {
+        _lastSyncError = e.toString();
+      });
+    }
+  }
+
+  void _showSyncDebugDialog() async {
+    final offlineSyncService = ref.read(offlineSyncServiceProvider);
+    final secureStorage = ref.read(secureStorageProvider);
     
-    if (!success && !offlineSyncService.hasNetworkConnection) {
+    // Get detailed sync information
+    final stats = await offlineSyncService.getSyncStatistics();
+    final pendingConfigs = await secureStorage.getPendingConfigurations();
+    final pendingData = await secureStorage.getPendingSyncData();
+    
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Sync Debug Information'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildDebugRow('Service Initialized', stats['is_initialized'] ?? false),
+              _buildDebugRow('Has Network', stats['has_network'] ?? false),
+              _buildDebugRow('Is Syncing', stats['is_syncing'] ?? false),
+              const Divider(),
+              _buildDebugRow('Pending Configurations', stats['pending_configurations']),
+              _buildDebugRow('Pending Data Items', stats['pending_data_items']),
+              _buildDebugRow('Total Configurations', stats['total_configurations']),
+              const Divider(),
+              Text('Last Sync: ${stats['last_sync'] ?? 'Never'}'),
+              const SizedBox(height: 8),
+              if (_lastSyncError.isNotEmpty) ...[
+                const Text('Last Error:', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.red)),
+                Text(_lastSyncError, style: const TextStyle(color: Colors.red)),
+                const SizedBox(height: 8),
+              ],
+              const Text('Pending Configurations:', style: TextStyle(fontWeight: FontWeight.bold)),
+              ...pendingConfigs.map((config) => Padding(
+                padding: const EdgeInsets.only(left: 16, top: 4),
+                child: Text('• ${config.sensorId} (${config.status.name}) - Retries: ${config.retryCount}'),
+              )),
+              if (pendingConfigs.isEmpty) 
+                const Padding(
+                  padding: EdgeInsets.only(left: 16),
+                  child: Text('None', style: TextStyle(color: Colors.grey)),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
+          ),
+          if (stats['pending_configurations'] > 0 || stats['pending_data_items'] > 0)
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(context);
+                _forceSyncOfflineData();
+              },
+              child: const Text('Force Sync'),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDebugRow(String label, dynamic value) {
+    String displayValue;
+    Color? color;
+    
+    if (value is bool) {
+      displayValue = value ? '✅' : '❌';
+      color = value ? Colors.green : Colors.red;
+    } else {
+      displayValue = value.toString();
+    }
+    
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(label),
+          Text(displayValue, style: TextStyle(color: color, fontWeight: FontWeight.bold)),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _clearOfflineData() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Clear Offline Data'),
+        content: const Text('Are you sure you want to clear all offline data? This action cannot be undone.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            child: const Text('Clear All'),
+          ),
+        ],
+      ),
+    );
+    
+    if (confirmed == true) {
+      final secureStorage = ref.read(secureStorageProvider);
+      await secureStorage.clearOfflineData();
+      
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('📶 No network connection available'),
+          content: Text('🗑️ Offline data cleared'),
           backgroundColor: Colors.orange,
-          duration: Duration(seconds: 3),
         ),
       );
+      
+      // Refresh stats
+      _updateSyncStats();
     }
   }
 
@@ -668,6 +921,10 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
 
               final userId = await secureStorage.getUserId() ?? 'unknown';
               
+              print('🔧 Saving sensor configuration for ${reading.sensorId}');
+              print('🔧 Config data: $configData');
+              print('🔧 Network available: ${offlineSyncService.hasNetworkConnection}');
+              
               try {
                 // Always save locally first
                 final configId = await secureStorage.storeSensorConfigurationOffline(
@@ -675,6 +932,11 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
                   configuration: configData,
                   userId: userId,
                 );
+
+                print('✅ Configuration saved with ID: $configId');
+
+                // Update sync stats
+                _updateSyncStats();
 
                 // Show appropriate feedback
                 if (offlineSyncService.hasNetworkConnection) {
@@ -687,7 +949,9 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
                   );
                   
                   // Try immediate sync
-                  await offlineSyncService.forceSyncAttempt();
+                  print('🔄 Attempting immediate sync...');
+                  final syncResult = await offlineSyncService.forceSyncAttempt();
+                  print('🔄 Immediate sync result: $syncResult');
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
@@ -702,10 +966,16 @@ class _MonitoringPageState extends ConsumerState<MonitoringPage> {
                       ),
                       backgroundColor: Colors.orange,
                       duration: const Duration(seconds: 3),
+                      action: SnackBarAction(
+                        label: 'Debug',
+                        textColor: Colors.white,
+                        onPressed: () => _showSyncDebugDialog(),
+                      ),
                     ),
                   );
                 }
               } catch (e) {
+                print('❌ Error saving configuration: $e');
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text('Error saving configuration: $e'),

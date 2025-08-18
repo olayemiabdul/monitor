@@ -726,7 +726,7 @@ ElevatedButton(
     final groupedReadings = <String, List<SensorReading>>{};
     // Limit to first 50 readings for performance
     for (final reading in readings.take(50)) {
-      groupedReadings.putIfAbsent(reading.sensorType, () => []).add(reading);
+      groupedReadings.putIfAbsent(reading.type.name, () => []).add(reading);
     }
 
     final lineBarsData = <LineChartBarData>[];

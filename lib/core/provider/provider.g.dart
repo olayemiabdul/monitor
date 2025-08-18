@@ -182,7 +182,7 @@ final authLocalDataSourceProvider =
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AuthLocalDataSourceRef = AutoDisposeProviderRef<AuthLocalDataSource>;
-String _$restApiServiceHash() => r'153bf19713c602f712c6106b4e5b6ecc0d241311';
+String _$restApiServiceHash() => r'b1192f7a6aa0fdb80814f292cc04cb6b75bd42a4';
 
 /// rest api service provider
 ///

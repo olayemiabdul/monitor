@@ -10,7 +10,7 @@ part 'sensor_model.g.dart';
 abstract class SensorReading with _$SensorReading {
   const factory SensorReading({
     required String sensorId,
-    required String sensorType,
+    required SensorType type, // <-- CHANGE: Use the enum
     required double gasLevel,
     required String unit,
     required DateTime timestamp,
@@ -31,9 +31,12 @@ abstract class SensorReading with _$SensorReading {
   factory SensorReading.fromMqttPayload(String sensorId, Map<String, dynamic> payload) {
     return SensorReading(
       sensorId: sensorId,
-     
-      gasLevel: (payload['gas_level'] as num?)?.toDouble() ?? 0.0, 
-      
+      // CHANGE: Correctly parse the string to the enum, with a fallback
+      type: SensorType.values.firstWhere(
+        (t) => t.name == payload['sensor_type'],
+        orElse: () => SensorType.gasDetector, // Use a sensible default
+      ),
+      gasLevel: (payload['gas_level'] as num?)?.toDouble() ?? 0.0,
       unit: payload['unit'] ?? '',
       timestamp: DateTime.tryParse(payload['timestamp'] ?? '') ?? DateTime.now(),
       status: SensorStatus.values.firstWhere(
@@ -44,9 +47,6 @@ abstract class SensorReading with _$SensorReading {
       temperature: (payload['temperature'] as num?)?.toDouble(),
       humidity: (payload['humidity'] as num?)?.toDouble(),
       pressure: (payload['pressure'] as num?)?.toDouble(),
-
-      // Other fields that may not be in the payload
-      sensorType: payload['sensor_type'] as String? ?? 'unknown',
       latitude: (payload['latitude'] as num?)?.toDouble(),
       longitude: (payload['longitude'] as num?)?.toDouble(),
       metadata: payload['metadata'] as Map<String, dynamic>?,

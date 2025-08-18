@@ -25,7 +25,7 @@ final authProviderProvider =
 // ignore: unused_element
 typedef AuthProviderRef = AutoDisposeProviderRef<AsyncValue<app_user.User?>>;
 String _$firebaseAuthNotifierHash() =>
-    r'411aea32b05b78d837c9a1d4daf5f8830100f9f3';
+    r'f621eb453048ed7edfe94dfcecdee7932715b040';
 
 /// See also [FirebaseAuthNotifier].
 @ProviderFor(FirebaseAuthNotifier)

@@ -12,6 +12,7 @@ import 'package:monitor/core/network/secure_dio_client.dart';
 import 'package:monitor/core/security/encryption_service.dart';
 import 'package:monitor/core/security/permission_manager.dart';
 import 'package:monitor/core/storage/local_storage.dart';
+import 'package:monitor/core/storage/offline_sync_service.dart';
 import 'package:monitor/core/storage/secure_storage.dart';
 import 'package:monitor/data/sensor_repositories/sensor_repository.dart';
 import 'package:monitor/features/auth/datasources/auth_local_datasource.dart';
@@ -98,7 +99,8 @@ final sensorConfigurationsProvider = FutureProvider<List<SensorConfiguration>>((
 final gasMonitorServiceProvider = Provider<GasMonitorService>((ref) {
   final mqttService = ref.watch(mqttClientServiceProvider);
   final notificationService = ref.watch(notificationServiceProvider);
-  return GasMonitorService(mqttService, notificationService);
+  final offlineSyncService = ref.watch(offlineSyncServiceProvider);
+  return GasMonitorService(mqttService, notificationService, offlineSyncService, ref);
 });
 /// rest api service provider
 @riverpod
@@ -107,7 +109,7 @@ RestApiService restApiService(Ref ref) {
   final connectivity = ref.watch(connectivityProvider);
 
   final service = RestApiService(secureStorage, connectivity);
-  service.initialize('https://your-api-server.com/api/v1');
+service.initialize('http://192.168.0.222:3000/api/');
 
   ref.onDispose(service.dispose);
 

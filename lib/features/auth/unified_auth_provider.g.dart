@@ -25,7 +25,7 @@ final authProviderProvider =
 // ignore: unused_element
 typedef AuthProviderRef = AutoDisposeProviderRef<AsyncValue<app_user.User?>>;
 String _$unifiedAuthNotifierHash() =>
-    r'f15ffa98c5a83d40c15199d8c586731d4cb46d7a';
+    r'004a67680925b4f18c6acfc09764a5b3655b7dec';
 
 /// See also [UnifiedAuthNotifier].
 @ProviderFor(UnifiedAuthNotifier)

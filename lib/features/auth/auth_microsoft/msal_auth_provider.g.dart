@@ -25,7 +25,7 @@ final msalAuthProviderProvider =
 // ignore: unused_element
 typedef MsalAuthProviderRef =
     AutoDisposeProviderRef<AsyncValue<app_user.User?>>;
-String _$msalAuthNotifierHash() => r'e24d834a3d328a5547e52a7a08f0b5884747f20b';
+String _$msalAuthNotifierHash() => r'f41727606e96d6c787c009adeadda177d0c8bdd6';
 
 /// See also [MsalAuthNotifier].
 @ProviderFor(MsalAuthNotifier)

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:monitor/core/constant/key_storage.dart';
@@ -186,6 +187,71 @@ class SecureStorage {
       value: jsonEncode(configsJson),
     );
   }
+  /// Add sensor data to offline storage
+  /// This method converts camelCase keys to snake_case for database compatibility
+Future<void> addOfflineData(Map<String, dynamic> data) async {
+  try {
+    // Convert camelCase to snake_case for database compatibility
+    final dbData = _convertToDbFormat(data);
+    
+    // Add offline ID and timestamp
+    dbData['offline_id'] = _uuid.v4();
+    dbData['offline_timestamp'] = DateTime.now().toIso8601String();
+    
+    // Get existing offline data
+    final existingDataString = await _storage.read(key: StorageKeys.pendingSyncData);
+    List<Map<String, dynamic>> existingData = [];
+    
+    if (existingDataString != null) {
+      try {
+        existingData = List<Map<String, dynamic>>.from(jsonDecode(existingDataString));
+      } catch (e) {
+        print('❌ Error parsing existing offline data: $e');
+      }
+    }
+    
+    existingData.add(dbData);
+    
+    // Save back to storage
+    await _storage.write(
+      key: StorageKeys.pendingSyncData,
+      value: jsonEncode(existingData),
+    );
+    
+    await _incrementOfflineDataCounter();
+    
+    if (kDebugMode) {
+      print('💾 Added sensor data to offline storage: ${dbData['sensor_id']}');
+      print('📊 Total offline items: ${existingData.length}');
+    }
+  } catch (e) {
+    print('❌ Error adding offline data: $e');
+    throw e;
+  }
+}
+
+// Helper method to convert camelCase to snake_case
+Map<String, dynamic> _convertToDbFormat(Map<String, dynamic> camelCaseData) {
+  return {
+    'sensor_id': camelCaseData['sensorId'],
+    'sensor_type': camelCaseData['sensorType'] ?? 'gas_detector',
+    'gas_level': camelCaseData['gasLevel'],
+    'unit': camelCaseData['unit'] ?? '%LEL',
+    'timestamp': camelCaseData['timestamp'],
+    'status': camelCaseData['status'] ?? 'online',
+    'location': camelCaseData['location'],
+    'temperature': camelCaseData['temperature'],
+    'humidity': camelCaseData['humidity'],
+    'pressure': camelCaseData['pressure'],
+    'latitude': camelCaseData['latitude'],
+    'longitude': camelCaseData['longitude'],
+    'metadata': camelCaseData['metadata'],
+    'is_calibrated': camelCaseData['isCalibrated'] ?? false,
+    'calibration_offset': camelCaseData['calibrationOffset'],
+    'battery_level': camelCaseData['batteryLevel'],
+    'signal_strength': camelCaseData['signalStrength'],
+  };
+}
 
   /// Get count of offline data for UI display
   Future<int> getOfflineDataCount() async {
